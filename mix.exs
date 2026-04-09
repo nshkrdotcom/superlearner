@@ -1,6 +1,8 @@
 defmodule OtpSupervisor.MixProject do
   use Mix.Project
 
+  @source_url "https://github.com/nshkrdotcom/superlearner"
+
   def project do
     [
       app: :otp_supervisor,
@@ -10,6 +12,7 @@ defmodule OtpSupervisor.MixProject do
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
       deps: deps(),
+      package: package(),
       preferred_cli_env: [
         "test.distributed": :test
       ],
@@ -92,6 +95,13 @@ defmodule OtpSupervisor.MixProject do
         "esbuild otp_supervisor --minify",
         "phx.digest"
       ]
+    ]
+  end
+
+  defp package do
+    [
+      licenses: ["MIT"],
+      links: %{"GitHub" => @source_url}
     ]
   end
 end
